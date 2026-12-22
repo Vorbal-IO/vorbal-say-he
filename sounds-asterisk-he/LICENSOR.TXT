@@ -1,0 +1,22 @@
+License
+
+THE WORK (AS DEFINED WITHING THE FILE LICENSE.TXT) IS PROVIDED UNDER THE TERMS OF THE CREATIVE COMMONS PUBLIC ("CCPL" OR "LICENSE"). ADDITIONAL INFORMATION REGARDING THE DEFINITIONS AND TERMS OF THE LICENSE MAY BE OBTAINED FROM THE LICENSE.TXT FILE, OR FROM THE LICENSORS AS DESCRIBED BELOW.
+
+1. Licensors
+
+"Licensor" means the individual, individuals, entity or entities that offers the Work under
+the terms of this License. Following is the list of licensors of this work, to which you are required to contact in the face of usage of this work within a commercial product or the production of a derived work.
+
+a. Noam Aviram, noam@noam.tv, recording artist
+b. Nir Simionovich, nirs@greenfieldtech.net, code modification and debugging
+
+2. Contributors
+
+A "Contributor" means an individual, individuals, entity or entities that had contributed to the Work. Contributors are not "Licensors", as described by section 1. Following is the list of contributors to this work, each one with their specific contributions.
+
+a. Ido Kanner, ido@linesip.com, code modifications and debugging
+b. Tzafrir Cohen, tzafrir@xorcom.com, testing and QA
+c. Yehavi Bourvine, yehavi@savion.huji.ac.il, testing and QA
+d. Shmulik Lederman, shmul@shmul.com, audio editing and post-production
+e. Moshe Brevda, mbrevda@gmail.com, pointing out some errors with old sound files, not recorded by Noam
+ 
