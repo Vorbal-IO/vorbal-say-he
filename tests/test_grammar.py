@@ -170,11 +170,20 @@ class AsteriskSet(unittest.TestCase):
         self.assertEqual(ASTERISK_HE.files(number_tokens(21000)), ["20.wav", "ve.wav", "m-01.wav", "1k.wav"])
         self.assertEqual(ASTERISK_HE.files(number_tokens(2_000_000)), ["2m.wav"])
 
-    def test_money_reports_missing_words(self):
+    def test_money_needs_no_missing_word(self):
+        # The five currency words come from the FreeSWITCH "Daniel" set; Nachman, 22.12.2026.
+        for amount in ("0", "1", "2", "2.02", "0.01", "12.30", "99.99", "1250.5", "1000000"):
+            self.assertEqual(ASTERISK_HE.missing(money_tokens(amount)), [], amount)
+        self.assertEqual(
+            ASTERISK_HE.files(money_tokens("2.02")),
+            ["shnei.wav", "shkalim.wav", "uu.wav", "shtay.wav", "agorot.wav"],
+        )
+
+    def test_missing_sound_error(self):
+        partial = ASTERISK_HE.with_files({"shekels": None, "agorot": None})
         with self.assertRaises(MissingSoundError) as ctx:
-            ASTERISK_HE.files(money_tokens("2.02"))
-        # "shtei" (שתי) is in the set as shtay; Nachman listened, 22.12.2026.
-        self.assertEqual(ctx.exception.tokens, ["shnei", "shekels", "agorot"])
+            partial.files(money_tokens("2.02"))
+        self.assertEqual(ctx.exception.tokens, ["shekels", "agorot"])
 
     def test_with_files_fills_the_gap(self):
         full = ASTERISK_HE.with_files(

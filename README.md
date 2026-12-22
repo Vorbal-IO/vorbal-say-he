@@ -28,7 +28,7 @@ play(API_KEY, APP_UUID, urls, session_uuid=session_uuid)
 
 ## ההקלטות
 
-התיקייה `sounds-asterisk-he` מכילה 81 קובצי WAV (8kHz, מונו, 16 ביט). כל קובץ הוא מילה אחת מתוך חבילת אסטריסק העברית 1.0.5, שהקליט נעם אבירם.
+התיקייה `sounds-asterisk-he` מכילה 86 קובצי WAV (8kHz, מונו, 16 ביט). 81 מהם הם מילים מחבילת אסטריסק העברית 1.0.5, שהקליט נעם אבירם.
 
 לבדיקות אפשר להשמיע את הקבצים ישירות מהריפוזיטורי הזה:
 
@@ -38,12 +38,13 @@ https://raw.githubusercontent.com/Vorbal-IO/vorbal-say-he/main/sounds-asterisk-h
 
 GitHub לא מיועד להגשת קבצים בעומס, ולכן בשימוש קבוע כדאי להעלות את התיקייה לאחסון משלכם בכתובת HTTPS. השרת צריך לדווח על גודל הקובץ, ב-`Content-Length` או בתשובת `206`.
 
-**חסרות 5 הקלטות לסכומים:** שני, שקל, שקלים, אגורה, אגורות. כל עוד הן חסרות, `files()` ו-`urls()` זורקות `MissingSoundError` עם רשימת המילים החסרות. כשההקלטות קיימות, מוסיפים אותן כך:
+**חמש מילים מקול אחר:** "שני", "שקל", "שקלים", "אגורה" ו"אגורות" לא קיימות בחבילת אסטריסק. הן נלקחו מהסט העברי של FreeSWITCH, בקול Daniel, ונשמרו כ-`shnei`, `shekel`, `shkalim`, `agora` ו-`agorot`. בסכומים שומעים מעבר בין שני דוברים. כדי להחליף אותן בהקלטות אחרות:
 
 ```python
-full = ASTERISK_HE.with_files({"shnei": "shnei", "shekel": "shekel", "shekels": "shkalim",
-                               "agora": "agora", "agorot": "agorot"})
+custom = ASTERISK_HE.with_files({"shekels": "my_shkalim"})   # my_shkalim.wav באותה תיקייה
 ```
+
+כשמילה חסרה, `files()` ו-`urls()` זורקות `MissingSoundError` עם רשימת המילים החסרות, ולא משמיעות סכום חלקי.
 
 ## רישיון ההקלטות
 

@@ -73,11 +73,13 @@ def _asterisk_he() -> dict[str, str | None]:
             "and_va": "va",
             # The set's "shtei" says שתיים (it is the same recording as "2"); "shtay" says שתי.
             "shtei": "shtay",
-            "shnei": None,
-            "shekel": None,
-            "shekels": None,
-            "agora": None,
-            "agorot": None,
+            # Not in the Asterisk set. Taken from the FreeSWITCH Hebrew set "Daniel"
+            # (digits/shney, currency/shekel, shekels, agora, agorot), a different speaker.
+            "shnei": "shnei",
+            "shekel": "shekel",
+            "shekels": "shkalim",
+            "agora": "agora",
+            "agorot": "agorot",
         }
     )
     return files
@@ -87,7 +89,8 @@ ASTERISK_HE = SoundSet(_asterisk_he(), extension=".wav")
 """The Hebrew Asterisk sounds (asterisk-hebrew 1.0.5, recorded by Noam Aviram, CC BY-ND 3.0).
 
 Expects the files as converted in ``sounds-asterisk-he/``: 8 kHz mono 16-bit WAV, one per
-word, named after the Asterisk file. Covers every number up to 999,999,999 in both genders.
-It has no currency words and no masculine construct "two" (שני), so ``money_tokens`` needs
-``with_files`` to add them.
+word, named after the Asterisk file. Covers every number up to 999,999,999 in both genders,
+digits, and shekel amounts. The Asterisk set has no currency words and no masculine
+construct "two" (שני); those five words come from the FreeSWITCH Hebrew set "Daniel",
+recorded by a different speaker.
 """
