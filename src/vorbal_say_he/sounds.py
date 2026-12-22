@@ -86,7 +86,7 @@ def _asterisk_he() -> dict[str, str | None]:
 
 
 ASTERISK_HE = SoundSet(_asterisk_he(), extension=".wav")
-"""The Hebrew Asterisk sounds (asterisk-hebrew 1.0.5, recorded by Noam Aviram, CC BY-ND 3.0).
+"""The Hebrew Asterisk sounds (asterisk-hebrew 1.0.5, Noam Aviram and Nir Simionovich, CC BY-ND 3.0).
 
 Expects the files as converted in ``sounds-asterisk-he/``: 8 kHz mono 16-bit WAV, one per
 word, named after the Asterisk file. Covers every number up to 999,999,999 in both genders,
